@@ -40,3 +40,9 @@ Thumbs.db
 
 # Local tooling/cache
 .codex/
+
+# Cargo/Rust extras
+debug/
+**/*.rs.bk
+*.pdb
+**/mutants.out*/
