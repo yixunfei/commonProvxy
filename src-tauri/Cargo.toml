@@ -1,0 +1,43 @@
+[package]
+name = "common_proxy"
+version = "0.1.0"
+description = "CommonProxy desktop client"
+authors = ["commonProxy"]
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "common_proxy_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0.0", features = [] }
+
+[dependencies]
+anyhow = "1.0"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+csv = "1.4"
+flate2 = "1.1"
+futures = "0.3"
+ipnet = "2.11"
+keyring = "3.6"
+ping-async = "1.0.2"
+rand = "0.9"
+regex = "1.12"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "gzip", "brotli"] }
+rusqlite = { version = "0.36", features = ["bundled", "chrono", "serde_json"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+sha2 = "0.10"
+tar = "0.4"
+tauri = { version = "2.9", features = [] }
+thiserror = "2.0"
+tokio = { version = "1.48", features = ["macros", "rt-multi-thread", "time", "net", "process"] }
+url = "2.5"
+uuid = { version = "1.18", features = ["v4", "serde"] }
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tempfile = "3.23"
